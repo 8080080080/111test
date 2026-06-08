@@ -8,17 +8,32 @@ interface Props {
   description?: string;
   pathname?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
   noIndex?: boolean;
   schemas?: unknown[];
   locale?: Locale;
 }
 
-const { title, description, pathname = "/", image, noIndex = false, schemas = [], locale = "ka" } = Astro.props;
+const {
+  title,
+  description,
+  pathname = "/",
+  image,
+  imageWidth,
+  imageHeight,
+  imageAlt,
+  noIndex = false,
+  schemas = [],
+  locale = "ka"
+} = Astro.props;
 const site = getSiteData(locale);
 const metaTitle = getMetaTitle(title, locale);
 const metaDescription = getMetaDescription(description, locale);
 const canonical = getCanonicalUrl(pathname);
 const metaImage = toAbsoluteUrl(image || site.defaultSeo.defaultImage);
+const metaImageAlt = imageAlt || site.defaultSeo.ogImageAlt;
 
 const kaPath = pathname.startsWith("/en/") ? pathname.replace(/^\/en\//, "/") : pathname;
 const enPath = pathname.startsWith("/en/") ? pathname : `/en${pathname}`;
@@ -49,9 +64,12 @@ function serializeJsonLd(schema: unknown): string {
 <meta property="og:description" content={metaDescription} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={metaImage} />
-<meta property="og:image:alt" content={site.defaultSeo.ogImageAlt} />
+{imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+{imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+<meta property="og:image:alt" content={metaImageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={metaTitle} />
 <meta name="twitter:description" content={metaDescription} />
 <meta name="twitter:image" content={metaImage} />
+<meta name="twitter:image:alt" content={metaImageAlt} />
 {schemas.map((schema) => <script type="application/ld+json" set:html={serializeJsonLd(schema)} />)}

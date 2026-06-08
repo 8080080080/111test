@@ -41,88 +41,88 @@ const labels = locale === "en" ? {
 };
 ---
 
-<section class="section-padding pb-12 pt-10 sm:pb-16 sm:pt-12">
+<section class="winsome-hero section-padding pb-12 pt-10 sm:pb-16 sm:pt-12">
   <div class="container-shell">
-    <div class="surface-card overflow-hidden bg-hero-glow">
-      <div class="grid gap-8 px-6 py-8 sm:px-8 sm:py-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-12 lg:py-14">
-        <div class="flex flex-col items-center space-y-6 text-center">
-          <span class="text-panel-compact inline-flex text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-            {eyebrow}
-          </span>
-          <div class="space-y-4">
-            <h1 class="text-panel mx-auto max-w-3xl text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
-            <p class="text-panel mx-auto max-w-2xl text-base sm:text-lg">{description}</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <a class="button-primary" href={primaryHref}>{primaryLabel}</a>
-            <a class="button-secondary" href={secondaryHref}>{secondaryLabel}</a>
-          </div>
+    <div class="winsome-hero__grid">
+      <div class="winsome-hero__copy">
+        <span class="winsome-hero__eyebrow">{eyebrow}</span>
+
+        <div class="winsome-hero__text">
+          <h1 class="winsome-hero__title">{title}</h1>
+          <p class="winsome-hero__description">{description}</p>
         </div>
 
-        <div id={id} class="relative" data-slider>
-          <div class="absolute inset-5 rounded-4xl bg-sage/12 blur-3xl"></div>
-          <div class="relative overflow-hidden rounded-4xl border border-white/80 bg-white shadow-soft" data-slider-swipe-area>
-            <!--
-              slider-track: uses transform (translateX) which is compositor-only — no layout.
-              The CSS transition is defined here so prefers-reduced-motion can suppress it
-              without JavaScript needing to know about it.
-            -->
-            <div class="slider-track flex" data-slider-track>
-              {slides.map((slide, index) => (
-                <figure class="min-w-full" data-slide>
-                  <div class="aspect-[5/4] overflow-hidden bg-shell">
-                    <img
-                      class="h-full w-full object-cover"
-                      src={index === 0 ? slide.image : transparentPixel}
-                      alt={slide.alt}
-                      width={slide.width ?? 800}
-                      height={slide.height ?? 640}
-                      loading={index === 0 ? "eager" : "lazy"}
-                      decoding={index === 0 ? "sync" : "async"}
-                      fetchpriority={index === 0 ? "high" : "low"}
-                      data-slider-image
-                      data-src={index === 0 ? undefined : slide.image}
-                    />
-                  </div>
-                </figure>
-              ))}
-            </div>
-            <button
-              class="absolute left-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-ink/82 text-white shadow-[0_18px_40px_rgba(26,25,23,0.28)] backdrop-blur-md transition hover:bg-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.98] sm:left-4 sm:h-14 sm:w-14"
-              type="button"
-              data-slider-prev
-              aria-label={labels.previous}
-            >
-              <svg aria-hidden="true" class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 18l-6-6 6-6"></path>
-              </svg>
-            </button>
-            <button
-              class="absolute right-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-ink/82 text-white shadow-[0_18px_40px_rgba(26,25,23,0.28)] backdrop-blur-md transition hover:bg-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.98] sm:right-4 sm:h-14 sm:w-14"
-              type="button"
-              data-slider-next
-              aria-label={labels.next}
-            >
-              <svg aria-hidden="true" class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18l6-6-6-6"></path>
-              </svg>
-            </button>
+        <div class="winsome-hero__actions">
+          <a class="button-primary winsome-hero__button winsome-hero__button--primary" href={primaryHref}>
+            <span>{primaryLabel}</span>
+            <svg aria-hidden="true" class="winsome-hero__button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="button-secondary winsome-hero__button winsome-hero__button--secondary" href={secondaryHref}>{secondaryLabel}</a>
+        </div>
+      </div>
+
+      <div id={id} class="winsome-hero__slider" data-slider>
+        <div class="winsome-hero__media" data-slider-swipe-area>
+          <!--
+            slider-track: uses transform (translateX) which is compositor-only — no layout.
+            The CSS transition is defined here so prefers-reduced-motion can suppress it
+            without JavaScript needing to know about it.
+          -->
+          <div class="slider-track winsome-hero__track flex" data-slider-track>
+            {slides.map((slide, index) => (
+              <figure class="winsome-hero__slide min-w-full" data-slide>
+                <img
+                  class="winsome-hero__image"
+                  src={index === 0 ? slide.image : transparentPixel}
+                  alt={slide.alt}
+                  width={slide.width ?? 800}
+                  height={slide.height ?? 640}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding={index === 0 ? "sync" : "async"}
+                  fetchpriority={index === 0 ? "high" : "low"}
+                  data-slider-image
+                  data-src={index === 0 ? undefined : slide.image}
+                />
+              </figure>
+            ))}
           </div>
 
-          <div class="mt-5 px-1 sm:px-2">
-            <div class="flex w-full flex-wrap items-center justify-center gap-2 sm:gap-3" aria-label={labels.slides}>
-              {slides.map((slide, index) => (
-                <button
-                  class={`h-2.5 rounded-full bg-ink/20 ${index === 0 ? "w-10 bg-bronze" : "w-2.5"}`}
-                  type="button"
-                  data-slider-dot
-                  data-index={index}
-                  aria-label={`${labels.goTo} ${index + 1}: ${slide.alt}`}
-                  aria-current={index === 0 ? "true" : "false"}
-                ></button>
-              ))}
-            </div>
-          </div>
+          <button
+            class="winsome-hero__nav winsome-hero__nav--prev"
+            type="button"
+            data-slider-prev
+            aria-label={labels.previous}
+          >
+            <svg aria-hidden="true" class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button
+            class="winsome-hero__nav winsome-hero__nav--next"
+            type="button"
+            data-slider-next
+            aria-label={labels.next}
+          >
+            <svg aria-hidden="true" class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="winsome-hero__dots" aria-label={labels.slides}>
+          {slides.map((slide, index) => (
+            <button
+              class={`winsome-hero__dot ${index === 0 ? "is-active" : ""}`}
+              type="button"
+              data-slider-dot
+              data-index={index}
+              aria-label={`${labels.goTo} ${index + 1}: ${slide.alt}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          ))}
         </div>
       </div>
     </div>
@@ -135,12 +135,343 @@ const labels = locale === "en" ? {
   independent of the JS logic.
 -->
 <style>
+  .winsome-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .winsome-hero::before {
+    display: none;
+    position: absolute;
+    inset: 1.25rem 0 auto;
+    height: min(42rem, 72%);
+    content: "";
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(47, 36, 130, 0.075) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(26, 25, 23, 0.06) 1px, transparent 1px);
+    background-size: 5.5rem 5.5rem;
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    opacity: 0.45;
+  }
+
+  .winsome-hero__grid {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    overflow: hidden;
+    padding: 2rem 1.25rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 2rem;
+    background:
+      radial-gradient(circle at 82% 16%, rgba(47, 36, 130, 0.08), transparent 34rem),
+      radial-gradient(circle at 8% 4%, rgba(168, 182, 206, 0.18), transparent 22rem),
+      rgba(255, 255, 255, 0.92);
+    box-shadow: 0 26px 60px rgba(26, 25, 23, 0.08);
+  }
+
+  .winsome-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 48rem;
+    gap: 1.5rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .winsome-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border: 1px solid rgba(47, 36, 130, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.74);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72), 0 10px 26px rgba(47, 36, 130, 0.06);
+    color: #2f2482;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    padding: 0.68rem 1rem;
+    text-transform: uppercase;
+  }
+
+  .winsome-hero__text {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    justify-items: center;
+  }
+
+  .winsome-hero__title {
+    max-width: 14ch;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(26, 25, 23, 0.06);
+    border-radius: 1.5rem;
+    background: rgba(245, 246, 249, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    color: #0d1238;
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.08;
+  }
+
+  .winsome-hero__description {
+    max-width: 36rem;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(26, 25, 23, 0.06);
+    border-radius: 1.35rem;
+    background: rgba(245, 246, 249, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    color: rgba(26, 25, 23, 0.78);
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .winsome-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .winsome-hero__button {
+    min-height: 3.35rem;
+    padding-inline: 1.6rem;
+  }
+
+  .winsome-hero__button--primary {
+    gap: 0.75rem;
+    background: #090631;
+    box-shadow: 0 16px 34px rgba(9, 6, 49, 0.2);
+  }
+
+  .winsome-hero__button--primary:hover {
+    background: #2f2482;
+  }
+
+  .winsome-hero__button--secondary {
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 12px 30px rgba(26, 25, 23, 0.06);
+  }
+
+  .winsome-hero__button-icon {
+    display: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    transition: transform 200ms ease;
+  }
+
+  .winsome-hero__button--primary:hover .winsome-hero__button-icon {
+    transform: translateX(0.18rem);
+  }
+
+  .winsome-hero__slider {
+    position: relative;
+    width: 100%;
+  }
+
+  .winsome-hero__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 1.75rem;
+    background: #f6f8fc;
+    box-shadow: 0 24px 48px rgba(26, 25, 23, 0.12);
+    isolation: isolate;
+  }
+
+  .winsome-hero__track,
+  .winsome-hero__slide {
+    height: 100%;
+  }
+
+  .winsome-hero__slide {
+    margin: 0;
+    background: #dfe6ef;
+  }
+
+  .winsome-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .winsome-hero__nav {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    display: flex;
+    width: 3.2rem;
+    height: 3.2rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 999px;
+    background: rgba(9, 6, 49, 0.58);
+    box-shadow: 0 18px 40px rgba(9, 6, 49, 0.18);
+    color: #fff;
+    transform: translateY(-50%);
+  }
+
+  .winsome-hero__nav:hover,
+  .winsome-hero__nav:focus-visible {
+    background: rgba(47, 36, 130, 0.86);
+  }
+
+  .winsome-hero__nav--prev {
+    left: 1rem;
+  }
+
+  .winsome-hero__nav--next {
+    right: 1rem;
+  }
+
+  .winsome-hero__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.15rem;
+  }
+
+  .winsome-hero__dot {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 999px;
+    background: rgba(26, 25, 23, 0.22);
+  }
+
+  .winsome-hero__dot.is-active {
+    width: 2.55rem;
+    background: #2f2482;
+  }
+
   .slider-track {
     transition: transform 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
+  @media (min-width: 640px) {
+    .winsome-hero__grid {
+      gap: 3rem;
+      padding: 2.5rem 2rem;
+      border-radius: 2.5rem;
+    }
+
+    .winsome-hero__title {
+      font-size: 3rem;
+    }
+
+    .winsome-hero__description {
+      font-size: 1.05rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .winsome-hero::before {
+      display: block;
+    }
+
+    .winsome-hero__grid {
+      grid-template-columns: minmax(0, 0.92fr) minmax(25rem, 1.08fr);
+      gap: 4.5rem;
+      min-height: 43rem;
+      overflow: visible;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .winsome-hero__copy {
+      align-items: flex-start;
+      max-width: 43rem;
+      gap: 2rem;
+      margin-inline: 0;
+      text-align: left;
+    }
+
+    .winsome-hero__text {
+      gap: 1.35rem;
+      justify-items: start;
+    }
+
+    .winsome-hero__title {
+      max-width: 12ch;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      font-size: 4rem;
+      line-height: 1.04;
+    }
+
+    .winsome-hero__description {
+      max-width: 39rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      font-size: 1.12rem;
+      line-height: 1.78;
+    }
+
+    .winsome-hero__actions {
+      justify-content: flex-start;
+    }
+
+    .winsome-hero__button-icon {
+      display: block;
+    }
+
+    .winsome-hero__media {
+      height: min(58vw, 46rem);
+      min-height: 34rem;
+      max-height: 46rem;
+      border-radius: 2.1rem;
+      box-shadow: 0 28px 72px rgba(26, 25, 23, 0.16);
+    }
+
+    .winsome-hero__image {
+      min-height: 34rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .winsome-hero__grid {
+      gap: 5.25rem;
+    }
+
+    .winsome-hero__title {
+      font-size: 4.45rem;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .winsome-hero__copy {
+      max-width: 48rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .winsome-hero__grid {
+      margin-inline: -0.25rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .slider-track {
+    .slider-track,
+    .winsome-hero__button-icon {
       transition: none;
     }
   }
@@ -201,10 +532,7 @@ const labels = locale === "en" ? {
       track.style.transform = `translateX(-${index * 100}%)`;
 
       dots.forEach((dot, dotIndex) => {
-        dot.classList.toggle("w-10", dotIndex === index);
-        dot.classList.toggle("w-2.5", dotIndex !== index);
-        dot.classList.toggle("bg-bronze", dotIndex === index);
-        dot.classList.toggle("bg-ink/20", dotIndex !== index);
+        dot.classList.toggle("is-active", dotIndex === index);
         dot.setAttribute("aria-current", dotIndex === index ? "true" : "false");
       });
     };

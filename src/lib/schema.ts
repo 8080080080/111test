@@ -56,10 +56,12 @@ export function createBreadcrumbSchema(items: Array<{ name: string; path: string
 }
 
 export function createProductSchema(product: Product, site: SiteData, path: string) {
+  const canonicalUrl = getCanonicalUrl(path);
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": `${getCanonicalUrl(path)}#product`,
+    "@id": `${canonicalUrl}#product`,
     name: product.name,
     description: product.seoDescription,
     sku: product.id,
@@ -69,7 +71,13 @@ export function createProductSchema(product: Product, site: SiteData, path: stri
       "@type": "Brand",
       name: site.businessName
     },
-    url: getCanonicalUrl(path),
+    url: canonicalUrl,
+    offers: {
+      "@type": "Offer",
+      url: canonicalUrl,
+      priceCurrency: "GEL",
+      availability: "https://schema.org/InStock"
+    },
     material: product.materials.join(", "),
     additionalProperty: [
       {

@@ -11,6 +11,9 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
   pathname?: string;
   noIndex?: boolean;
   schemas?: unknown[];
@@ -22,6 +25,9 @@ const {
   title,
   description,
   image,
+  imageWidth,
+  imageHeight,
+  imageAlt,
   pathname = Astro.url.pathname,
   noIndex = false,
   schemas = [],
@@ -65,6 +71,9 @@ const skipLabel = locale === "en" ? "Skip to main content" : "გადადი
       description={description}
       pathname={pathname}
       image={image}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
+      imageAlt={imageAlt}
       noIndex={noIndex}
       schemas={mergedSchemas}
       locale={locale}

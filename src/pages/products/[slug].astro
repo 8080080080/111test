@@ -24,6 +24,7 @@ const site = getSiteData();
 const phoneHref = getPhoneHref(site.phone);
 const relatedProducts = getRelatedProducts(product.slug);
 const productPath = `/products/${product.slug}/`;
+const primaryImage = product.images[0];
 const mobileColorDropdownSlugs = [
   "farda-roleti",
   "zebra-jaluzi",
@@ -74,9 +75,12 @@ const schemas = [
   title={product.seoTitle}
   description={product.seoDescription}
   pathname={productPath}
-  image={product.images[0]?.src}
+  image={primaryImage?.src}
+  imageWidth={primaryImage?.width}
+  imageHeight={primaryImage?.height}
+  imageAlt={primaryImage?.alt}
   schemas={schemas}
-  lcpImageSrc={product.images[0]?.src}
+  lcpImageSrc={primaryImage?.src}
 >
   <section class="pt-8 pb-8 sm:pt-10 sm:pb-9">
     <div class="container-shell space-y-6">

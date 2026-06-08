@@ -1,12 +1,12 @@
-# Graph Report - D:\Codexgeneratedwebsite  (2026-04-29)
+# Graph Report - D:\Codexgeneratedwebsite  (2026-06-08)
 
 ## Corpus Check
-- 11 files · ~2,327,837 words
+- 11 files · ~2,328,195 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 38 nodes · 35 edges · 10 communities detected
-- Extraction: 80% EXTRACTED · 20% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.8)
+- 41 nodes · 41 edges · 10 communities detected
+- Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -23,15 +23,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSiteData()` - 4 edges
-2. `resolveProductImage()` - 3 edges
-3. `getImageAsset()` - 3 edges
-4. `resolveProductColorCollectionItem()` - 2 edges
-5. `resolveSiteData()` - 2 edges
-6. `createLocalBusinessSchema()` - 2 edges
-7. `createProductSchema()` - 2 edges
-8. `toAbsoluteUrl()` - 2 edges
-9. `getCanonicalUrl()` - 2 edges
-10. `getMetaTitle()` - 2 edges
+2. `buildUrl()` - 4 edges
+3. `resolveProductImage()` - 3 edges
+4. `getImageAsset()` - 3 edges
+5. `resolveProductColorCollectionItem()` - 2 edges
+6. `resolveSiteData()` - 2 edges
+7. `createLocalBusinessSchema()` - 2 edges
+8. `createProductSchema()` - 2 edges
+9. `toAbsoluteUrl()` - 2 edges
+10. `getCanonicalUrl()` - 2 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `resolveProductImage()` --calls--> `getImageAsset()`  [INFERRED]
@@ -60,12 +60,12 @@ Cohesion: 0.4
 Nodes (4): getSiteData(), GET(), getMetaDescription(), getMetaTitle()
 
 ### Community 3 - "Community 3"
-Cohesion: 0.5
-Nodes (2): resolveSiteData(), getImageAsset()
+Cohesion: 0.53
+Nodes (4): buildAbsoluteUrl(), buildUrl(), escapeXml(), toLocalizedPath()
 
 ### Community 4 - "Community 4"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.5
+Nodes (2): resolveSiteData(), getImageAsset()
 
 ### Community 5 - "Community 5"
 Cohesion: 0.67
@@ -101,7 +101,7 @@ Nodes (0):
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `getSiteData()` connect `Community 2` to `Community 0`?**
-  _High betweenness centrality (0.283) - this node is a cross-community bridge._
+  _High betweenness centrality (0.242) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `getSiteData()` (e.g. with `getMetaTitle()` and `getMetaDescription()`) actually correct?**
   _`getSiteData()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `getImageAsset()` (e.g. with `resolveProductImage()` and `resolveSiteData()`) actually correct?**

@@ -72,7 +72,7 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\content.ts",
       "source_location": "L54",
       "id": "content_resolvesitedata",
-      "community": 3,
+      "community": 4,
       "norm_label": "resolvesitedata()"
     },
     {
@@ -135,7 +135,7 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\imageRegistry.ts",
       "source_location": "L1",
       "id": "d_codexgeneratedwebsite_src_lib_imageregistry_ts",
-      "community": 3,
+      "community": 4,
       "norm_label": "imageregistry.ts"
     },
     {
@@ -144,7 +144,7 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\imageRegistry.ts",
       "source_location": "L23",
       "id": "imageregistry_getimageasset",
-      "community": 3,
+      "community": 4,
       "norm_label": "getimageasset()"
     },
     {
@@ -153,7 +153,7 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\imageRegistry.ts",
       "source_location": "L42",
       "id": "imageregistry_getwebpvarianturl",
-      "community": 3,
+      "community": 4,
       "norm_label": "getwebpvarianturl()"
     },
     {
@@ -162,7 +162,7 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\mobileSwipeNavigation.ts",
       "source_location": "L1",
       "id": "d_codexgeneratedwebsite_src_lib_mobileswipenavigation_ts",
-      "community": 4,
+      "community": 5,
       "norm_label": "mobileswipenavigation.ts"
     },
     {
@@ -171,7 +171,7 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\mobileSwipeNavigation.ts",
       "source_location": "L13",
       "id": "mobileswipenavigation_iscoarsepointer",
-      "community": 4,
+      "community": 5,
       "norm_label": "iscoarsepointer()"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\mobileSwipeNavigation.ts",
       "source_location": "L16",
       "id": "mobileswipenavigation_attachmobileswipenavigation",
-      "community": 4,
+      "community": 5,
       "norm_label": "attachmobileswipenavigation()"
     },
     {
@@ -241,7 +241,7 @@
       "label": "createFaqSchema()",
       "file_type": "code",
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\schema.ts",
-      "source_location": "L89",
+      "source_location": "L97",
       "id": "schema_createfaqschema",
       "community": 1,
       "norm_label": "createfaqschema()"
@@ -315,25 +315,52 @@
       "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
       "source_location": "L1",
       "id": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
-      "community": 5,
+      "community": 3,
       "norm_label": "sitemap.xml.ts"
+    },
+    {
+      "label": "toLocalizedPath()",
+      "file_type": "code",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L43",
+      "id": "sitemap_xml_tolocalizedpath",
+      "community": 3,
+      "norm_label": "tolocalizedpath()"
+    },
+    {
+      "label": "buildAbsoluteUrl()",
+      "file_type": "code",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L51",
+      "id": "sitemap_xml_buildabsoluteurl",
+      "community": 3,
+      "norm_label": "buildabsoluteurl()"
+    },
+    {
+      "label": "escapeXml()",
+      "file_type": "code",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L55",
+      "id": "sitemap_xml_escapexml",
+      "community": 3,
+      "norm_label": "escapexml()"
     },
     {
       "label": "buildUrl()",
       "file_type": "code",
       "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
-      "source_location": "L43",
+      "source_location": "L63",
       "id": "sitemap_xml_buildurl",
-      "community": 5,
+      "community": 3,
       "norm_label": "buildurl()"
     },
     {
       "label": "GET()",
       "file_type": "code",
       "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
-      "source_location": "L61",
+      "source_location": "L87",
       "id": "sitemap_xml_get",
-      "community": 5,
+      "community": 3,
       "norm_label": "get()"
     },
     {
@@ -651,7 +678,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "D:\\Codexgeneratedwebsite\\src\\lib\\schema.ts",
-      "source_location": "L89",
+      "source_location": "L97",
       "weight": 1.0,
       "_src": "d_codexgeneratedwebsite_src_lib_schema_ts",
       "_tgt": "schema_createfaqschema",
@@ -750,6 +777,42 @@
       "source_location": "L43",
       "weight": 1.0,
       "_src": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
+      "_tgt": "sitemap_xml_tolocalizedpath",
+      "source": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
+      "target": "sitemap_xml_tolocalizedpath",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_src": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
+      "_tgt": "sitemap_xml_buildabsoluteurl",
+      "source": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
+      "target": "sitemap_xml_buildabsoluteurl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_src": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
+      "_tgt": "sitemap_xml_escapexml",
+      "source": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
+      "target": "sitemap_xml_escapexml",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_src": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
       "_tgt": "sitemap_xml_buildurl",
       "source": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
       "target": "sitemap_xml_buildurl",
@@ -759,12 +822,48 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
-      "source_location": "L61",
+      "source_location": "L87",
       "weight": 1.0,
       "_src": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
       "_tgt": "sitemap_xml_get",
       "source": "d_codexgeneratedwebsite_src_pages_sitemap_xml_ts",
       "target": "sitemap_xml_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_src": "sitemap_xml_buildurl",
+      "_tgt": "sitemap_xml_tolocalizedpath",
+      "source": "sitemap_xml_tolocalizedpath",
+      "target": "sitemap_xml_buildurl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_src": "sitemap_xml_buildurl",
+      "_tgt": "sitemap_xml_buildabsoluteurl",
+      "source": "sitemap_xml_buildabsoluteurl",
+      "target": "sitemap_xml_buildurl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "D:\\Codexgeneratedwebsite\\src\\pages\\sitemap.xml.ts",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_src": "sitemap_xml_buildurl",
+      "_tgt": "sitemap_xml_escapexml",
+      "source": "sitemap_xml_escapexml",
+      "target": "sitemap_xml_buildurl",
       "confidence_score": 1.0
     }
   ],

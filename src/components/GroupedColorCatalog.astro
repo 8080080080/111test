@@ -12,6 +12,8 @@ interface Props {
 const { collections, id = "grouped-color-catalog", locale = "ka" } = Astro.props;
 const srcSetFor = (item: { src: string; width: number }) => `${item.src} ${item.width}w`;
 const gridSizes = "(min-width: 1280px) 22vw, (min-width: 640px) 33vw, 50vw";
+const eagerItemCount = 8;
+const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
 const labels = locale === "en" ? {
   catalogPages: "Catalog pages",
   colorSelection: "Color selection",
@@ -50,30 +52,45 @@ const labels = locale === "en" ? {
         <div class={gridClasses}>
           {collection.items.map((item, itemIndex) => {
             const webp = getWebpVariantUrl(item.src);
+            const shouldLoadImmediately = collectionIndex === 0 && itemIndex < eagerItemCount;
             return (
             <button
               type="button"
               class="group space-y-2 text-left"
               data-catalog-item
+              data-catalog-index={`${collectionIndex}-${itemIndex}`}
               data-collection={collection.name}
               data-code={item.code}
               data-src={item.src}
+              data-srcset={srcSetFor(item)}
+              data-webp-srcset={webp ? `${webp} ${item.width}w` : undefined}
               data-alt={item.alt}
               aria-label={`${collection.name} - ${item.code}`}
             >
               <div class="rounded-2xl border border-black/8 bg-white p-1.5 shadow-card transition duration-200 group-hover:-translate-y-1 group-hover:shadow-card-hover group-focus-visible:-translate-y-1 group-focus-visible:outline-none group-focus-visible:ring-2 group-focus-visible:ring-bronze">
                 <div class={`overflow-hidden rounded-2xl bg-shell ${frameAspect}`}>
                   <picture>
-                    {webp && <source srcset={`${webp} ${item.width}w`} type="image/webp" sizes={gridSizes} />}
+                    {webp && (
+                      <source
+                        srcset={shouldLoadImmediately ? `${webp} ${item.width}w` : undefined}
+                        data-srcset={!shouldLoadImmediately ? `${webp} ${item.width}w` : undefined}
+                        data-catalog-lazy-source={!shouldLoadImmediately ? "" : undefined}
+                        type="image/webp"
+                        sizes={gridSizes}
+                      />
+                    )}
                     <img
                       class={`h-full w-full transition duration-300 group-hover:scale-[1.02] ${imageFit}`}
-                      src={item.src}
-                      srcset={srcSetFor(item)}
+                      src={shouldLoadImmediately ? item.src : transparentPixel}
+                      srcset={shouldLoadImmediately ? srcSetFor(item) : undefined}
+                      data-src={!shouldLoadImmediately ? item.src : undefined}
+                      data-srcset={!shouldLoadImmediately ? srcSetFor(item) : undefined}
+                      data-catalog-lazy-image={!shouldLoadImmediately ? "" : undefined}
                       sizes={gridSizes}
                       alt={item.alt}
                       width={item.width}
                       height={item.height}
-                      loading={collectionIndex === 0 && itemIndex < 3 ? "eager" : "lazy"}
+                      loading={shouldLoadImmediately ? "eager" : "lazy"}
                       decoding="async"
                     />
                   </picture>
@@ -133,10 +150,74 @@ const labels = locale === "en" ? {
     const closeButton = root.querySelector("[data-catalog-dialog-close]");
     const items = Array.from(root.querySelectorAll("[data-catalog-item]"));
 
+    const hydrateCatalogItem = (button) => {
+      if (!(button instanceof HTMLElement)) {
+        return;
+      }
+
+      const image = button.querySelector("[data-catalog-lazy-image]");
+      if (!(image instanceof HTMLImageElement)) {
+        return;
+      }
+
+      const source = button.querySelector("[data-catalog-lazy-source]");
+      if (source instanceof HTMLSourceElement) {
+        const sourceSrcset = source.dataset.srcset;
+        if (sourceSrcset) {
+          source.srcset = sourceSrcset;
+        }
+        source.removeAttribute("data-srcset");
+        source.removeAttribute("data-catalog-lazy-source");
+      }
+
+      const src = image.dataset.src;
+      const srcset = image.dataset.srcset;
+      if (src) {
+        image.src = src;
+      }
+      if (srcset) {
+        image.srcset = srcset;
+      }
+      image.removeAttribute("data-src");
+      image.removeAttribute("data-srcset");
+      image.removeAttribute("data-catalog-lazy-image");
+    };
+
+    const observeLazyCatalogItems = () => {
+      const lazyItems = items.filter((item) => (
+        item instanceof HTMLElement &&
+        item.querySelector("[data-catalog-lazy-image]")
+      ));
+
+      if (lazyItems.length === 0) {
+        return;
+      }
+
+      if (!("IntersectionObserver" in window)) {
+        lazyItems.forEach(hydrateCatalogItem);
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          hydrateCatalogItem(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "320px 0px" });
+
+      lazyItems.forEach((item) => observer.observe(item));
+    };
+
     const openDialog = (button) => {
       if (!(dialog instanceof HTMLDialogElement) || !(dialogImage instanceof HTMLImageElement)) {
         return;
       }
+
+      hydrateCatalogItem(button);
 
       const src = button.getAttribute("data-src") || "";
       const alt = button.getAttribute("data-alt") || "";
@@ -162,8 +243,12 @@ const labels = locale === "en" ? {
     };
 
     items.forEach((item) => {
+      item.addEventListener("mouseenter", () => hydrateCatalogItem(item));
+      item.addEventListener("focus", () => hydrateCatalogItem(item));
       item.addEventListener("click", () => openDialog(item));
     });
+
+    observeLazyCatalogItems();
 
     closeButton?.addEventListener("click", () => {
       if (dialog instanceof HTMLDialogElement) {
