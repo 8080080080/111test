@@ -22,7 +22,7 @@ const {
   titleTag = "h2"
 } = Astro.props;
 
-const titleClass = `text-panel inline-block ${align === "center" ? "max-w-4xl" : "max-w-3xl"} text-3xl sm:text-4xl lg:text-5xl`;
+const titleClass = `section-heading__title text-panel inline-block ${align === "center" ? "max-w-4xl" : "max-w-3xl"}`;
 
 const alignment =
   align === "center"
@@ -35,7 +35,7 @@ const alignment =
   <div class={`flex w-full flex-col gap-4 ${stackLink ? "items-center" : "md:flex-row md:items-end md:justify-between"}`}>
     <div class="space-y-4">
       {titleTag === "h1" ? <h1 class={titleClass}>{title}</h1> : <h2 class={titleClass}>{title}</h2>}
-      {description && <p class="text-panel max-w-2xl text-base sm:text-lg">{description}</p>}
+      {description && <p class="section-heading__description text-panel max-w-2xl">{description}</p>}
     </div>
     {linkLabel && linkHref && (
       <a class={`button-secondary shrink-0 ${stackLink ? "mx-auto" : ""}`} href={linkHref}>
@@ -44,3 +44,38 @@ const alignment =
     )}
   </div>
 </div>
+
+<style>
+  .section-heading__title {
+    box-sizing: border-box;
+    max-width: min(100%, 56rem);
+    font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    word-break: break-word;
+  }
+
+  .section-heading__description {
+    font-size: clamp(1rem, 1.35vw, 1.08rem);
+  }
+
+  @media (max-width: 480px) {
+    .section-heading__title {
+      font-size: clamp(1.45rem, 6vw, 1.65rem);
+      text-wrap: wrap;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .section-heading__title {
+      font-size: clamp(2.25rem, 3vw, 2.85rem);
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .section-heading__title {
+      font-size: clamp(2.5rem, 2.8vw, 3rem);
+    }
+  }
+</style>

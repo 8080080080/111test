@@ -35,9 +35,9 @@ const cardWebp = getWebpVariantUrl(primaryImage.src);
         />
       </picture>
     </div>
-    <div class="space-y-4 p-6">
+    <div class="product-card__body space-y-4 p-5 xl:p-6">
       <div class="space-y-2">
-        <h3 class="text-panel inline-block text-2xl">{product.name}</h3>
+        <h3 class="product-card__title text-panel inline-block">{product.name}</h3>
         <p class="text-panel">{product.shortDescription}</p>
       </div>
       <span class="text-panel-compact inline-flex items-center gap-2 text-sm font-semibold text-bronze">
@@ -59,6 +59,17 @@ const cardWebp = getWebpVariantUrl(primaryImage.src);
 
     .group:hover .card-img {
       transform: scale(1.03);
+    }
+  }
+
+  .product-card__title {
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    line-height: 1.16;
+  }
+
+  @media (min-width: 1536px) {
+    .product-card__title {
+      font-size: 1.875rem;
     }
   }
 </style>
