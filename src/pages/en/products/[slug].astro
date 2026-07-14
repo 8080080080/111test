@@ -5,6 +5,7 @@ import ProductColorContent from "../../../components/ProductColorContent.astro";
 import ProductGallery from "../../../components/ProductGallery.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getPhoneHref, getProductBySlug, getProducts, getRelatedProducts, getSiteData } from "../../../lib/content";
+import { getResponsiveWebpSources } from "../../../lib/imageRegistry";
 import { createBreadcrumbSchema, createFaqSchema, createProductSchema } from "../../../lib/schema";
 
 export function getStaticPaths() {
@@ -25,6 +26,7 @@ const phoneHref = getPhoneHref(site.phone);
 const relatedProducts = getRelatedProducts(product.slug, 3, "en");
 const productPath = `/en/products/${product.slug}/`;
 const primaryImage = product.images[0];
+const primaryLcpWebp = primaryImage ? getResponsiveWebpSources(primaryImage.src) : undefined;
 const mobileColorDropdownSlugs = [
   "farda-roleti",
   "zebra-jaluzi",
@@ -80,7 +82,10 @@ const schemas = [
   imageHeight={primaryImage?.height}
   imageAlt={primaryImage?.alt}
   schemas={schemas}
-  lcpImageSrc={primaryImage?.src}
+  lcpImageSrc={primaryLcpWebp?.src ?? primaryImage?.src}
+  lcpImageSrcSet={primaryLcpWebp?.srcSet}
+  lcpImageSizes="(min-width: 1024px) 48vw, 100vw"
+  lcpImageType={primaryLcpWebp ? "image/webp" : undefined}
   locale="en"
 >
   <section class="pt-8 pb-8 sm:pt-10 sm:pb-9">

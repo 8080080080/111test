@@ -18,6 +18,9 @@ interface Props {
   noIndex?: boolean;
   schemas?: unknown[];
   lcpImageSrc?: string;
+  lcpImageSrcSet?: string;
+  lcpImageSizes?: string;
+  lcpImageType?: string;
   locale?: Locale;
 }
 
@@ -32,6 +35,9 @@ const {
   noIndex = false,
   schemas = [],
   lcpImageSrc,
+  lcpImageSrcSet,
+  lcpImageSizes,
+  lcpImageType,
   locale = "ka"
 } = Astro.props;
 const site = getSiteData(locale);
@@ -51,7 +57,6 @@ const skipLabel = locale === "en" ? "Skip to main content" : "გადადი
     <meta name="theme-color" content="#EEF2F8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href={fontStylesheetHref} />
     <link rel="stylesheet" href={fontStylesheetHref} media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href={fontStylesheetHref} /></noscript>
 
@@ -60,6 +65,9 @@ const skipLabel = locale === "en" ? "Skip to main content" : "გადადი
         rel="preload"
         as="image"
         href={lcpImageSrc}
+        imagesrcset={lcpImageSrcSet}
+        imagesizes={lcpImageSizes}
+        type={lcpImageType}
         fetchpriority="high"
       />
     )}

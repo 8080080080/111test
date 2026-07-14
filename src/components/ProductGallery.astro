@@ -1,5 +1,5 @@
 ---
-import { getWebpVariantUrl } from "../lib/imageRegistry";
+import { getResponsiveWebpSources, getWebpVariantUrl } from "../lib/imageRegistry";
 import type { Locale } from "../lib/content";
 import type { ProductImage } from "../types/content";
 
@@ -27,6 +27,13 @@ const {
 const rootClasses = compact ? "mx-auto max-w-4xl space-y-3 sm:space-y-4" : "space-y-4";
 const mainSizes = compact ? "(min-width: 1024px) 56rem, 100vw" : "(min-width: 1024px) 48vw, 100vw";
 const srcSetFor = (img: ProductImage) => `${img.src} ${img.width}w`;
+const webpSrcSetFor = (img: ProductImage) => {
+  const responsive = getResponsiveWebpSources(img.src);
+  return responsive?.srcSet ?? (() => {
+    const sibling = getWebpVariantUrl(img.src);
+    return sibling ? `${sibling} ${img.width}w` : undefined;
+  })();
+};
 const thumbWidth = compact ? 80 : 96;
 const thumbHeight = compact ? 64 : 80;
 const thumbSizes = `${thumbWidth}px`;
@@ -66,14 +73,14 @@ const labels = locale === "en" ? {
     <div class="overflow-hidden" data-gallery-swipe-area>
       <div class="flex transition-transform duration-500 ease-out" data-gallery-track>
         {images.map((image, index) => {
-          const webp = getWebpVariantUrl(image.src);
+          const webpSrcSet = webpSrcSetFor(image);
           return (
           <figure class="min-w-full" data-gallery-slide>
             {zoomable ? (
               <button class="group block w-full text-left" type="button" data-gallery-open data-index={index} aria-label={`${labels.openImage} ${index + 1}`}>
                 <div class={`relative overflow-hidden bg-shell ${mainAspectClass}`}>
                   <picture>
-                    {webp && <source srcset={`${webp} ${image.width}w`} type="image/webp" sizes={mainSizes} />}
+                    {webpSrcSet && <source srcset={webpSrcSet} type="image/webp" sizes={mainSizes} />}
                     <img
                       class={`h-full w-full ${imageFitClass}`}
                       src={image.src}
@@ -83,7 +90,7 @@ const labels = locale === "en" ? {
                       width={image.width}
                       height={image.height}
                       loading={index === 0 ? "eager" : "lazy"}
-                      decoding="async"
+                      decoding={index === 0 ? "sync" : "async"}
                       fetchpriority={index === 0 ? "high" : undefined}
                     />
                   </picture>
@@ -95,7 +102,7 @@ const labels = locale === "en" ? {
             ) : (
               <div class={`overflow-hidden bg-shell ${mainAspectClass}`}>
                 <picture>
-                  {webp && <source srcset={`${webp} ${image.width}w`} type="image/webp" sizes={mainSizes} />}
+                  {webpSrcSet && <source srcset={webpSrcSet} type="image/webp" sizes={mainSizes} />}
                   <img
                     class={`h-full w-full ${imageFitClass}`}
                     src={image.src}
@@ -105,7 +112,7 @@ const labels = locale === "en" ? {
                     width={image.width}
                     height={image.height}
                     loading={index === 0 ? "eager" : "lazy"}
-                    decoding="async"
+                    decoding={index === 0 ? "sync" : "async"}
                     fetchpriority={index === 0 ? "high" : undefined}
                   />
                 </picture>
@@ -136,7 +143,7 @@ const labels = locale === "en" ? {
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-wrap gap-3">
         {images.map((image, index) => {
-          const webp = getWebpVariantUrl(image.src);
+          const webpSrcSet = webpSrcSetFor(image);
           return (
           <button
             class={`overflow-hidden rounded-2xl border ${index === 0 ? "border-ink" : "border-black/12"}`}
@@ -146,7 +153,7 @@ const labels = locale === "en" ? {
             aria-label={`${labels.galleryImage} ${index + 1}`}
           >
             <picture>
-              {webp && <source srcset={`${webp} ${image.width}w`} type="image/webp" sizes={thumbSizes} />}
+              {webpSrcSet && <source srcset={webpSrcSet} type="image/webp" sizes={thumbSizes} />}
               <img
                 class={`${thumbSizeClasses} ${imageFitClass}`}
                 src={image.src}
@@ -200,7 +207,7 @@ const labels = locale === "en" ? {
 
           <div class="max-h-[78vh] overflow-auto overscroll-contain rounded-4xl" data-gallery-stage tabindex="0" style="touch-action: pan-x pan-y pinch-zoom;">
             {images.map((image, index) => {
-              const webp = getWebpVariantUrl(image.src);
+              const webpSrcSet = webpSrcSetFor(image);
               return (
               <figure hidden={index !== 0} class="min-w-full" data-gallery-panel data-index={index}>
                 <div class="flex min-h-[18rem] min-w-full items-center justify-center p-3 sm:p-6" data-gallery-canvas>
@@ -214,7 +221,7 @@ const labels = locale === "en" ? {
                     aria-label={`${labels.zoomImage} ${index + 1}`}
                   >
                     <picture>
-                      {webp && <source srcset={`${webp} ${image.width}w`} type="image/webp" sizes="min(96vw, 84rem)" />}
+                      {webpSrcSet && <source srcset={webpSrcSet} type="image/webp" sizes="min(96vw, 84rem)" />}
                       <img
                         class="block h-auto w-full max-w-none rounded-3xl object-contain"
                         src={image.src}

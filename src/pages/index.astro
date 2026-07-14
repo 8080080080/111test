@@ -2,11 +2,13 @@
 import HomepageBodyFromFigma from "../components/HomepageBodyFromFigma.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPhoneHref, getSiteData } from "../lib/content";
+import { getResponsiveWebpSources } from "../lib/imageRegistry";
 import { createFaqSchema } from "../lib/schema";
 
 const site = getSiteData();
 const phoneHref = getPhoneHref(site.phone);
 const heroLcpImage = site.hero.slides[0]?.image;
+const heroLcpWebp = heroLcpImage ? getResponsiveWebpSources(heroLcpImage) : undefined;
 ---
 
 <BaseLayout
@@ -14,7 +16,10 @@ const heroLcpImage = site.hero.slides[0]?.image;
   description="ინდივიდუალურ ზომაზე მორგებული ჟალუზები და მწერებისგან დამცავი ბადეები თბილისში. ადგილობრივი წარმოება, უფასო კონსულტაცია და მონტაჟი."
   pathname="/"
   schemas={[createFaqSchema(site.homeFaqs)]}
-  lcpImageSrc={heroLcpImage}
+  lcpImageSrc={heroLcpWebp?.src ?? heroLcpImage}
+  lcpImageSrcSet={heroLcpWebp?.srcSet}
+  lcpImageSizes="(min-width: 1280px) 40rem, (min-width: 1024px) 50vw, 100vw"
+  lcpImageType={heroLcpWebp ? "image/webp" : undefined}
 >
   <HomepageBodyFromFigma site={site} phoneHref={phoneHref} />
 </BaseLayout>

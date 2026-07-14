@@ -1,6 +1,7 @@
 ---
 import type { HeroSlide } from "../types/content";
 import type { Locale } from "../lib/content";
+import { getResponsiveWebpSources } from "../lib/imageRegistry";
 
 interface Props {
   eyebrow: string;
@@ -28,6 +29,7 @@ const {
   locale = "ka"
 } = Astro.props;
 const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+const heroImageSizes = "(min-width: 1280px) 40rem, (min-width: 1024px) 50vw, 100vw";
 const labels = locale === "en" ? {
   previous: "Previous photo",
   next: "Next photo",
@@ -73,20 +75,30 @@ const labels = locale === "en" ? {
           -->
           <div class="slider-track winsome-hero__track flex" data-slider-track>
             {slides.map((slide, index) => (
-              <figure class="winsome-hero__slide min-w-full" data-slide>
-                <img
-                  class="winsome-hero__image"
-                  src={index === 0 ? slide.image : transparentPixel}
-                  alt={slide.alt}
-                  width={slide.width ?? 800}
-                  height={slide.height ?? 640}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding={index === 0 ? "sync" : "async"}
-                  fetchpriority={index === 0 ? "high" : "low"}
-                  data-slider-image
-                  data-src={index === 0 ? undefined : slide.image}
-                />
-              </figure>
+              (() => {
+                const responsiveWebp = index === 0 ? getResponsiveWebpSources(slide.image) : undefined;
+
+                return (
+                  <figure class="winsome-hero__slide min-w-full" data-slide>
+                    <picture class="winsome-hero__picture">
+                      {responsiveWebp && <source srcset={responsiveWebp.srcSet} sizes={heroImageSizes} type="image/webp" />}
+                      <img
+                        class="winsome-hero__image"
+                        src={index === 0 ? slide.image : transparentPixel}
+                        alt={slide.alt}
+                        width={slide.width ?? 800}
+                        height={slide.height ?? 640}
+                        sizes={index === 0 ? heroImageSizes : undefined}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        decoding={index === 0 ? "sync" : "async"}
+                        fetchpriority={index === 0 ? "high" : "low"}
+                        data-slider-image
+                        data-src={index === 0 ? undefined : slide.image}
+                      />
+                    </picture>
+                  </figure>
+                );
+              })()
             ))}
           </div>
 
@@ -292,8 +304,13 @@ const labels = locale === "en" ? {
   }
 
   .winsome-hero__track,
-  .winsome-hero__slide {
+  .winsome-hero__slide,
+  .winsome-hero__picture {
     height: 100%;
+  }
+
+  .winsome-hero__picture {
+    display: block;
   }
 
   .winsome-hero__slide {
@@ -589,11 +606,13 @@ const labels = locale === "en" ? {
       delete image.dataset.src;
     };
 
-    const update = (nextIndex) => {
+    const update = (nextIndex, preloadAdjacent = true) => {
       index = modulo(nextIndex, slides.length);
       ensureSlideImage(index);
-      ensureSlideImage(index + 1);
-      ensureSlideImage(index - 1);
+      if (preloadAdjacent) {
+        ensureSlideImage(index + 1);
+        ensureSlideImage(index - 1);
+      }
       track.style.transform = `translateX(-${index * 100}%)`;
 
       dots.forEach((dot, dotIndex) => {
@@ -674,7 +693,8 @@ const labels = locale === "en" ? {
       scheduleNext();
     });
 
-    update(0);
+    // Keep the initial network lane clear for the server-rendered LCP image.
+    update(0, false);
     scheduleNext();
   });
 </script>

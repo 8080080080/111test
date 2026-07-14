@@ -20,6 +20,17 @@ const jpgKeysWithWebp = new Set<string>([
   // e.g. "demo/roller-living" after adding roller-living.webp next to .jpg
 ]);
 
+const responsiveWebpVariants = new Map<string, { path: string; widths: number[] }>([
+  ["demo/roller-living", { path: "optimized/hero/roller-living", widths: [480, 768, 1280] }],
+  ["demo/farda-roleti-1", { path: "optimized/products/farda-roleti-1", widths: [480, 768, 1280] }],
+  ["demo/zebra-jaluzi-1", { path: "optimized/products/zebra-jaluzi-1", widths: [480, 768, 1280] }]
+]);
+
+export interface ResponsiveWebpSources {
+  src: string;
+  srcSet: string;
+}
+
 export function getImageAsset(key: string): string {
   if (key in assetExtensions) {
     return `/assets/images/${key}.${assetExtensions[key]}`;
@@ -50,4 +61,25 @@ export function getWebpVariantUrl(jpgPublicPath: string): string | undefined {
     return undefined;
   }
   return `/assets/images/${key}.webp`;
+}
+
+/** Responsive WebP variants for selected image-heavy LCP candidates. */
+export function getResponsiveWebpSources(jpgPublicPath: string): ResponsiveWebpSources | undefined {
+  const withoutQuery = jpgPublicPath.split("?")[0] ?? jpgPublicPath;
+  const match = withoutQuery.match(/^\/assets\/images\/(.+)\.jpg$/i);
+  const key = match?.[1];
+  const variant = key ? responsiveWebpVariants.get(key) : undefined;
+
+  if (!variant) {
+    return undefined;
+  }
+
+  const srcSet = variant.widths
+    .map((width) => `/assets/images/${variant.path}-${width}.webp ${width}w`)
+    .join(", ");
+
+  return {
+    src: `/assets/images/${variant.path}-768.webp`,
+    srcSet
+  };
 }

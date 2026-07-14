@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "spriteVersionNumber": 2,
+  "run_dir": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run",
+  "spritesheet": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\final\\spritesheet-extended.webp",
+  "validation": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\final\\validation-extended.json",
+  "chroma_despill": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\chroma-despill-extended.json",
+  "contact_sheet": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\contact-sheet-extended.png",
+  "direction_sheet": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\look-directions.png",
+  "direction_semantics": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\direction-semantics.json",
+  "blind_direction_validation": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\direction-blind-validation.json",
+  "blind_review_resolution": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\blind-review-resolution.json",
+  "continuity": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\look-continuity.json",
+  "review": "D:\\Codexgeneratedwebsite\\output\\pets\\koda-run\\qa\\review.json",
+  "package": "C:\\Users\\plp\\.codex\\pets\\koda"
+}

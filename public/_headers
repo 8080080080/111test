@@ -12,6 +12,10 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Generated responsive image variants use versioned filenames and can be cached indefinitely.
+/assets/images/optimized/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Images - long cache, no fingerprint so use max but not immutable
 /assets/images/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
